@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlightPool — Авиабилеты по России и популярным направлениям</title>
+
+  <!-- Базовый SEO-дискрипшен -->
+  <meta
+    name="description"
+    content="FlightPool — поиск и бронирование авиабилетов по выгодным ценам. Популярные направления, гибкое ценообразование и удобный выбор даты вылета."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://example.com/" />
+
+  <!-- Open Graph (красивое превью при отправке ссылки в Telegram, VK и др.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="FlightPool — Мы сближаем города" />
+  <meta
+    property="og:description"
+    content="Гибкие цены на перелёты, популярные направления и быстрый поиск авиабилетов онлайн."
+  />
+  <meta property="og:image" content="https://example.com/img/hero-plane.jpg" />
+
+  <!-- Микроразметка Schema.org (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "FlightPool",
+      "description": "Сервис поиска и бронирования авиабилетов с гибким ценовым диапазоном.",
+      "telephone": "+7-800-100-10-10"
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <img src="img/logo 1.png" alt="FlightPool" class="logo__img" />
+        <span>FlightPool</span>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <ul class="nav__list">
+          <li><a href="#" class="nav__link">Главная страница</a></li>
+          <li><a href="#booking" class="nav__link">Поиск билетов</a></li>
+          <li><a href="#about" class="nav__link">О компании</a></li>
+        </ul>
+        <a href="#login" class="btn btn--orange header__btn">Личный кабинет</a>
+      </nav>
+
+      <button class="burger" id="burgerBtn" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ГЛАВНЫЙ ЭКРАН (HERO) -->
+  <section class="hero" id="booking" style="background-image: url('img/hero-plane.jpg');">
+    <div class="hero__overlay"></div>
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <h1 class="hero__title">
+          Мы сближаем города,<br />
+          вы - живете там, где хотите
+        </h1>
+      </div>
+
+      <!-- РАЗВЁРТЫВАЮЩЕЕСЯ ОКНО ПОИСКА АВИАБИЛЕТОВ -->
+      <div class="search-widget is-open" id="searchWidget">
+        <button type="button" class="search-widget__header" id="searchToggle" aria-expanded="true">
+          <span class="search-widget__title">Поиск авиабилетов</span>
+          <span class="search-widget__toggle-icon" aria-hidden="true">
+            <svg width="16" height="10" viewBox="0 0 16 10" fill="none">
+              <path d="M1 1.5L8 8.5L15 1.5" stroke="#1E1E1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+
+        <div class="search-widget__body" id="searchBody">
+          <form class="search-form" id="flightSearchForm">
+            <!-- Откуда -->
+            <div class="form-group">
+              <label for="cityFrom">Откуда</label>
+              <div class="input-wrapper">
+                <input type="text" id="cityFrom" placeholder="Москва" list="citiesList" required />
+                <span class="input-icon">
+                  <svg width="10" height="16" viewBox="0 0 10 16" fill="none">
+                    <path d="M2 2L8 8L2 14" stroke="#555" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Куда -->
+            <div class="form-group">
+              <label for="cityTo">Куда</label>
+              <div class="input-wrapper">
+                <input type="text" id="cityTo" placeholder="Сочи" list="citiesList" required />
+                <span class="input-icon">
+                  <svg width="10" height="16" viewBox="0 0 10 16" fill="none">
+                    <path d="M2 2L8 8L2 14" stroke="#555" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <datalist id="citiesList">
+              <option value="Москва"></option>
+              <option value="Санкт-Петербург"></option>
+              <option value="Сочи"></option>
+              <option value="Калининград"></option>
+              <option value="Симферополь"></option>
+              <option value="Псков"></option>
+            </datalist>
+
+            <!-- Кол-во пассажиров -->
+            <div class="form-group">
+              <label for="passengers">Кол-во пассажиров</label>
+              <div class="input-wrapper">
+                <select id="passengers">
+                  <option value="1">1 пассажир</option>
+                  <option value="2">2 пассажира</option>
+                  <option value="3">3 пассажира</option>
+                  <option value="4">4 пассажира</option>
+                  <option value="5">5+ пассажиров</option>
+                </select>
+                <span class="input-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="8" r="3.5" stroke="#555" stroke-width="1.6"/>
+                    <path d="M5 19.5C5 16.5 8 14.5 12 14.5C16 14.5 19 16.5 19 19.5" stroke="#555" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Дата вылета -->
+            <div class="form-group">
+              <label for="flightDate">Дата вылета</label>
+              <div class="input-wrapper">
+                <input type="date" id="flightDate" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--orange search-form__submit">Найти</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОПУЛЯРНЫЕ НАПРАВЛЕНИЯ -->
+  <section class="destinations">
+    <div class="container">
+      <h2 class="section-title">Популярные направления</h2>
+
+      <div class="destinations__grid">
+        <article class="dest-card">
+          <img src="img/dest-sochi.jpg" alt="Москва - Сочи" class="dest-card__img" />
+          <div class="dest-card__badge">
+            <span>Москва - Сочи</span>
+            <strong>от 1999 рублей</strong>
+          </div>
+        </article>
+
+        <article class="dest-card">
+          <img src="img/dest-simferopol.jpg" alt="Москва - Симферополь" class="dest-card__img" />
+          <div class="dest-card__badge">
+            <span>Москва - Симферополь</span>
+            <strong>от 2700 рублей</strong>
+          </div>
+        </article>
+
+        <article class="dest-card">
+          <img src="img/dest-spb.jpg" alt="Москва - Санкт-Петербург" class="dest-card__img" />
+          <div class="dest-card__badge">
+            <span>Москва - Санкт-Петербург</span>
+            <strong>от 1600 рублей</strong>
+          </div>
+        </article>
+
+        <article class="dest-card">
+          <img src="img/dest-kaliningrad.jpg" alt="Москва - Калининград" class="dest-card__img" />
+          <div class="dest-card__badge">
+            <span>Москва - Калининград</span>
+            <strong>от 1999 рублей</strong>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРИНЦИПЫ КОМПАНИИ -->
+  <section class="principles" id="about">
+    <!-- Фоновый водяной знак -->
+    <div class="principles__watermark" aria-hidden="true">
+      <img src="img/watermark-logo.png" alt="" class="principles__watermark-img" />
+    </div>
+
+    <div class="container principles__inner">
+      <div class="principles__text-block">
+        <h2 class="section-title">Принципы компании</h2>
+        <span class="principles__brand">FLIGHTPOOL</span>
+        <p class="principles__desc">
+          Новая и энергичная авиакомпания, предоставляющая услуги пассажирских авиаперевозок по небольшим и средним бюджетам маршрутам. Главная цель компании – развить мобильность среди населения. Главным плюсом организации является гибкий ценовой диапазон, который снижается по мере накопления заказов на перелет.
+        </p>
+      </div>
+
+      <div class="principles__features">
+        <div class="feature-item">
+          <div class="feature-item__icon">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <circle cx="28" cy="28" r="24" stroke="#7A7F87" stroke-width="2"/>
+              <path d="M28 14V28L37 33" stroke="#7A7F87" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="feature-item__caption">Выбор удобной даты</p>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-item__icon">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <circle cx="28" cy="28" r="24" stroke="#7A7F87" stroke-width="2"/>
+              <ellipse cx="28" cy="28" rx="11" ry="24" stroke="#7A7F87" stroke-width="2"/>
+              <path d="M5 28H51M8 18H48M8 38H48" stroke="#7A7F87" stroke-width="2"/>
+            </svg>
+          </div>
+          <p class="feature-item__caption">Накопление бронирования</p>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-item__icon">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <circle cx="28" cy="28" r="24" stroke="#7A7F87" stroke-width="2"/>
+              <path d="M18 28.5L25 35.5L39 21.5" stroke="#7A7F87" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="feature-item__caption">Снижение стоимости</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОЧЕМУ ВЫБИРАЮТ НАС? -->
+  <section class="why-us">
+    <div class="container">
+      <h2 class="section-title">Почему выбирают нас?</h2>
+
+      <div class="why-us__grid">
+        <div class="why-card">
+          <div class="why-card__icon">
+            <svg width="54" height="54" viewBox="0 0 54 54" fill="none">
+              <circle cx="27" cy="17" r="8" stroke="#7A7F87" stroke-width="2"/>
+              <path d="M12 45C12 36.5 18.5 31 27 31C35.5 31 42 36.5 42 45H12Z" stroke="#7A7F87" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="why-card__text">Мы отбираем лучших работников для вашего удобства</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-card__icon">
+            <svg width="54" height="54" viewBox="0 0 54 54" fill="none">
+              <circle cx="27" cy="27" r="5" stroke="#7A7F87" stroke-width="2"/>
+              <circle cx="13" cy="15" r="4" stroke="#7A7F87" stroke-width="2"/>
+              <circle cx="41" cy="15" r="4" stroke="#7A7F87" stroke-width="2"/>
+              <circle cx="13" cy="39" r="4" stroke="#7A7F87" stroke-width="2"/>
+              <circle cx="41" cy="39" r="4" stroke="#7A7F87" stroke-width="2"/>
+              <path d="M16.5 17.5L23 23.5M37.5 17.5L31 23.5M16.5 36.5L23 30.5M37.5 36.5L31 30.5" stroke="#7A7F87" stroke-width="2"/>
+            </svg>
+          </div>
+          <p class="why-card__text">Мы соответствуем высшим стандартам обеспечения безопасности</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-card__icon">
+            <svg width="54" height="54" viewBox="0 0 54 54" fill="none">
+              <path d="M27 47C27 47 41 33.5 41 22C41 14.268 34.732 8 27 8C19.268 8 13 14.268 13 22C13 33.5 27 47 27 47Z" stroke="#7A7F87" stroke-width="2"/>
+              <circle cx="27" cy="22" r="5.5" stroke="#7A7F87" stroke-width="2"/>
+            </svg>
+          </div>
+          <p class="why-card__text">Вы можете отправиться в любой город России</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-card__icon">
+            <svg width="54" height="54" viewBox="0 0 54 54" fill="none">
+              <path d="M27 45C27 45 9 33.5 9 20.5C9 14.7 13.5 10 19 10C22.5 10 25.5 11.8 27 14.5C28.5 11.8 31.5 10 35 10C40.5 10 45 14.7 45 20.5C45 33.5 27 45 27 45Z" stroke="#7A7F87" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="why-card__text">У нас проходят постоянные акции и гибкая система скидок</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- АКЦИИ И ПОДПИСКА (ТЁМНЫЙ БЛОК) -->
+  <section class="promos" id="promos">
+    <div class="container">
+      <h2 class="section-title section-title--white">Акции</h2>
+
+      <div class="promos__list">
+        <article class="promo-item">
+          <img src="img/promo-1.jpg" alt="Возврат и обмен билетов" class="promo-item__img" />
+          <div class="promo-item__body">
+            <h3 class="promo-item__title">Возврат и обмен билетов</h3>
+            <p class="promo-item__text">
+              Пандемия изменила планы многих путешественников, но мы знаем, что она не будет длиться вечно. Как только все это закончится, мы продолжим исследовать этот мир так, как мы привыкли. Специальные правила, разработанные для этой тяжелой ситуации, помогут вам отменить поездку или отложить на потом.
+            </p>
+            <div class="promo-item__actions">
+              <a href="#" class="btn btn--orange promo-item__btn">Подробнее</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="promo-item">
+          <img src="img/promo-2.jpg" alt="Лучшие предложения" class="promo-item__img" />
+          <div class="promo-item__body">
+            <h3 class="promo-item__title">Лучшие предложения</h3>
+            <p class="promo-item__text">
+              Чтобы снова увидеть улицы, которые так много видели. Обнять своих любимых и оглянуться назад, чтобы увидеть, через что вы прошли. И думать о новых мечтах, которые будут такими особенными!
+            </p>
+            <div class="promo-item__actions">
+              <a href="#" class="btn btn--orange promo-item__btn">Подробнее</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="promo-item">
+          <img src="img/promo-3.jpg" alt="Увидимся чаще" class="promo-item__img" />
+          <div class="promo-item__body">
+            <h3 class="promo-item__title">Увидимся чаще</h3>
+            <p class="promo-item__text">
+              С начала января мы расширяем географию полетов по России, чтобы вы могли чаще видеться с близкими. Выбирайте нашу компанию, чтобы лететь туда, где вас всегда ждут.
+            </p>
+            <div class="promo-item__actions">
+              <a href="#" class="btn btn--orange promo-item__btn">Подробнее</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="promo-item">
+          <img src="img/promo-4.jpg" alt="Все снова включено" class="promo-item__img" />
+          <div class="promo-item__body">
+            <h3 class="promo-item__title">Все снова включено</h3>
+            <p class="promo-item__text">
+              С 10 августа мы возобновим полеты в Турцию. Рейсы из Москвы в Анталию будут выполняться дважды в сутки ежедневно, а рейсы по маршруту Москва-Даламан будут выполняться от трех до семи раз в неделю.
+            </p>
+            <div class="promo-item__actions">
+              <a href="#" class="btn btn--orange promo-item__btn">Подробнее</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ПОДПИСКА НА ЗАКРЫТЫЕ АКЦИИ -->
+      <div class="subscribe">
+        <h3 class="subscribe__title">Подписка на закрытые акции</h3>
+        <form class="subscribe__form" id="subscribeForm">
+          <input type="email" placeholder="Введите ваш Email" required class="subscribe__input" />
+          <button type="submit" class="btn btn--orange subscribe__btn">Подписаться</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#" class="logo">
+        <img src="img/logo 3.png" alt="FlightPool" class="logo__img" />
+        <span>FlightPool</span>
+      </a>
+
+      <nav class="footer__nav">
+        <a href="#">Главная страница</a>
+        <a href="#booking">Поиск билетов</a>
+        <a href="#promos">О компании</a>
+      </nav>
+
+      <a href="tel:88001001010" class="footer__phone">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M6.62 10.79C8.06 13.62 10.38 15.94 13.21 17.38L15.41 15.18C15.69 14.9 16.08 14.82 16.43 14.93C17.55 15.3 18.75 15.5 20 15.5C20.55 15.5 21 15.95 21 16.5V20C21 20.55 20.55 21 20 21C10.61 21 3 13.39 3 4C3 3.45 3.45 3 4 3H7.5C8.05 3 8.5 3.45 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z" fill="#8A94A6"/>
+        </svg>
+        <span>8 (800) 100-10-10</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
